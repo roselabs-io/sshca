@@ -10,4 +10,4 @@ Bug reports are welcome as issues. They are read; a fix is not promised.
 
 | Command | Runs |
 |---|---|
-| `just audit` | `govulncheck ./...`, installed with `go install golang.org/x/vuln/cmd/govulncheck@latest`; needs network access |
+| `just audit` | `govulncheck ./...`, run with `go run golang.org/x/vuln/cmd/govulncheck@latest`; needs network access |
