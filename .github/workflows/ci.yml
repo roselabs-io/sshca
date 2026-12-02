@@ -1,5 +1,5 @@
 # CI and release of the public repository. GitHub-hosted runners; the release job uses GITHUB_TOKEN only.
-# A pull request or push to main runs `check` and `build`. A pushed tag `v*` also runs `release`:
+# A pull request or a push to main or a `queue/**` branch runs `check` and `build`. A pushed tag `v*` also runs `release`:
 # six archives, `checksums.txt` and a GitHub Release (a tag containing `-` is a prerelease).
 
 name: CI
@@ -8,7 +8,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, 'queue/**']
     tags: ['v*']
 
 permissions:
