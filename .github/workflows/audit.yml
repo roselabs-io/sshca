@@ -1,12 +1,19 @@
-# Runs `just audit` (govulncheck) on pull requests and weekly. Uses GITHUB_TOKEN only.
+# Runs `just audit` (OSV-Scanner) on pull requests that change a dependency
+# manifest or the audit config, weekly, and on demand. Uses GITHUB_TOKEN only.
 
 name: Audit
 
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'go.mod'
+      - 'go.sum'
+      - 'osv-scanner.toml'
+      - '.github/workflows/audit.yml'
   schedule:
     - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,9 +23,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
       - uses: extractions/setup-just@v2
-      - name: govulncheck
+      - name: OSV-Scanner
         run: just audit

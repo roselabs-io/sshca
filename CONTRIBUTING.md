@@ -10,4 +10,4 @@ Bug reports are welcome as issues. They are read; a fix is not promised.
 
 | Command | Runs |
 |---|---|
-| `just audit` | `govulncheck ./...`, run with `go run golang.org/x/vuln/cmd/govulncheck@latest`; needs network access |
+| `just audit` | OSV-Scanner 2.7.1 over `go.mod` (`osv-scanner scan source --recursive --config osv-scanner.toml .`); downloads the pinned release when it is not on the `PATH`; needs network access |
