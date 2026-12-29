@@ -1,0 +1,28 @@
+# Runs `just audit` (OSV-Scanner) on pull requests that change a dependency
+# manifest or the audit config, weekly, and on demand. Uses GITHUB_TOKEN only.
+
+name: Audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'go.mod'
+      - 'go.sum'
+      - 'osv-scanner.toml'
+      - '.github/workflows/audit.yml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
+      - name: OSV-Scanner
+        run: just audit
